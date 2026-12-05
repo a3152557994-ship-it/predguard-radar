@@ -1,5 +1,21 @@
 {
-  "actorSpecification": 1,
-  "fields": {},
-  "views": {}
+  "actorOutputSchemaVersion": 1,
+  "title": "Polymarket & Kalshi Risk + Whale Radar Output",
+  "properties": {
+    "overview": {
+      "type": "string",
+      "title": "Audited Markets, Cross-Venue Rule Diffs & Whale Positions",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "report": {
+      "type": "string",
+      "title": "Markdown Risk & Whale Report",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RISK_REPORT.md"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Structured JSON Summary",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
 }

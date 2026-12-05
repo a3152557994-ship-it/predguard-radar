@@ -60,6 +60,7 @@
     "whaleOrderBy": {
       "title": "Whale Sort Metric",
       "type": "string",
+      "description": "Sort Polymarket Data API v2 leaderboard by realized PNL or trading VOLUME.",
       "enum": ["PNL", "VOLUME"],
       "default": "PNL",
       "editor": "select"

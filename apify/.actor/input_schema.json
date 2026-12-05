@@ -1,0 +1,83 @@
+{
+  "title": "Polymarket & Kalshi Resolution Risk & Whale Radar Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Intelligence Mode",
+      "type": "string",
+      "description": "Choose 'full_intel' for Resolution Risk Audit + Cross-Venue Diff + Whale Radar (v2), 'resolution_audit' for Polymarket/Kalshi rule trap scoring only, or 'whale_radar' for Data API v2 top PnL whale tracking.",
+      "enum": ["full_intel", "resolution_audit", "whale_radar"],
+      "enumTitles": [
+        "Full Intelligence (Resolution Risk + Cross-Venue Diff + Whale Radar)",
+        "Resolution Risk & Rules Diff Audit (Polymarket + Kalshi)",
+        "Polymarket Whale & Smart-Money Tracker (Data API v2)"
+      ],
+      "default": "full_intel",
+      "editor": "select"
+    },
+    "venues": {
+      "title": "Target Venues",
+      "type": "string",
+      "description": "Audit Polymarket, Kalshi, or both venues for cross-venue rule divergence.",
+      "enum": ["both", "polymarket", "kalshi"],
+      "enumTitles": ["Both (Polymarket + Kalshi)", "Polymarket Only", "Kalshi Only"],
+      "default": "both",
+      "editor": "select"
+    },
+    "query": {
+      "title": "Optional Topic Filter",
+      "type": "string",
+      "description": "Optional keyword filter across market titles & rules (e.g. 'Fed', 'Bitcoin', 'Trump', 'Recession'). Leave empty to scan top high-volume active markets.",
+      "default": "",
+      "prefill": "",
+      "editor": "textfield"
+    },
+    "maxMarketsPerVenue": {
+      "title": "Max Markets Per Venue",
+      "type": "integer",
+      "description": "Number of top active markets to audit per venue (5 to 100).",
+      "minimum": 5,
+      "maximum": 100,
+      "default": 25
+    },
+    "minRiskScore": {
+      "title": "Minimum Risk Score Filter (0-100)",
+      "type": "integer",
+      "description": "Only push markets with resolutionRiskScore >= this threshold (0 returns all audited markets).",
+      "minimum": 0,
+      "maximum": 100,
+      "default": 0
+    },
+    "whaleTimePeriod": {
+      "title": "Whale Leaderboard Window",
+      "type": "string",
+      "description": "Polymarket Data API v2 leaderboard period.",
+      "enum": ["day", "week", "month", "all"],
+      "default": "month",
+      "editor": "select"
+    },
+    "whaleOrderBy": {
+      "title": "Whale Sort Metric",
+      "type": "string",
+      "enum": ["PNL", "VOLUME"],
+      "default": "PNL",
+      "editor": "select"
+    },
+    "topWhales": {
+      "title": "Top Whales to Profile",
+      "type": "integer",
+      "description": "How many top profitable wallets to enrich with live v2 positions & portfolio value (1 to 20).",
+      "minimum": 1,
+      "maximum": 20,
+      "default": 5
+    },
+    "minWhalePositionUsd": {
+      "title": "Min Whale Position Value (USD)",
+      "type": "number",
+      "description": "Filter open whale positions above this USD value.",
+      "minimum": 0,
+      "default": 500
+    }
+  }
+}

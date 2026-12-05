@@ -1,0 +1,14 @@
+{
+  "name": "polymarket-kalshi-risk-whale-radar",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Polymarket (Data API v2 + Gamma) & Kalshi v2 resolution rules risk auditor, cross-venue rule divergence detector, and top PnL whale tracker.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test tests/analyzer.test.mjs"
+  },
+  "dependencies": {
+    "apify": "^3.4.2"
+  }
+}

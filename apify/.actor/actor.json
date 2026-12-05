@@ -1,0 +1,20 @@
+{
+  "actorSpecification": 1,
+  "name": "polymarket-kalshi-risk-whale-radar",
+  "title": "Polymarket & Kalshi Scraper: Resolution Risk, Rules Diff & Whale Tracker",
+  "description": "2026 Data API v2 & Kalshi v2 prediction market scraper and intelligence engine: audits Polymarket/Kalshi settlement rules for UMA 50-50 split traps & early-close risks, detects cross-venue rule divergence, and tracks top PnL whale wallets & consensus positions. Lightweight HTTP-only (128MB), MCP & n8n ready.",
+  "version": "1.0",
+  "categories": ["BUSINESS", "AUTOMATION", "DEVELOPER_TOOLS"],
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "meta": {
+    "templateId": "js-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

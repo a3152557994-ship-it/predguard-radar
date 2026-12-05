@@ -1,0 +1,52 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "recordType": { "type": "string", "title": "Record Type" },
+      "venue": { "type": "string", "title": "Venue" },
+      "marketId": { "type": "string", "title": "Market ID / Ticker" },
+      "title": { "type": "string", "title": "Market / Whale Label" },
+      "yesPrice": { "type": "number", "title": "YES Price ($)" },
+      "volume24hUsd": { "type": "number", "title": "24h Volume" },
+      "resolutionRiskScore": { "type": "integer", "title": "Risk Score (0-100)" },
+      "riskLevel": { "type": "string", "title": "Risk Level" },
+      "riskFlags": { "type": "array", "title": "Detected Trap Flags" },
+      "traderAction": { "type": "string", "title": "Actionable Advice" },
+      "endDate": { "type": "string", "title": "Close / Expiry Date" },
+      "url": { "type": "string", "title": "Market / Wallet URL" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Resolution Risk & Whale Intelligence Overview",
+      "transformation": {
+        "fields": [
+          "recordType",
+          "venue",
+          "title",
+          "yesPrice",
+          "volume24hUsd",
+          "resolutionRiskScore",
+          "riskLevel",
+          "traderAction",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "recordType": { "label": "Type", "format": "text" },
+          "venue": { "label": "Venue", "format": "text" },
+          "title": { "label": "Market / Whale", "format": "text" },
+          "yesPrice": { "label": "YES Price", "format": "number" },
+          "volume24hUsd": { "label": "24h Vol", "format": "number" },
+          "resolutionRiskScore": { "label": "Risk /100", "format": "number" },
+          "riskLevel": { "label": "Severity", "format": "text" },
+          "traderAction": { "label": "Audit Verdict", "format": "text" },
+          "url": { "label": "Link", "format": "link" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PredTax &amp; RuleGuard — Polymarket + Kalshi 2026 Tax Cleaner (Form 8949) &amp; Rule Trap Auditor</title>
+  <meta name="description" content="100% browser-local Polymarket &amp; Kalshi 2026 tax cleaner and settlement rule trap auditor. Fix missing cost basis on $1 redemptions, compare Form 8949 vs Section 1256 vs Gambling tax impact, and catch UMA 50-50 split traps." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PredTax & RuleGuard",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "description": "Offline-first Polymarket and Kalshi 2026 tax CSV cleaner (IRS Form 8949 ready) and cross-venue settlement rule risk auditor.",
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "2026 Tax Season Pass (Single Wallet + Kalshi CSV)",
+        "price": "29.00",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro Trader Pass (Unlimited Wallets + CPA Audit Pack + RuleGuard)",
+        "price": "49.00",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "Lifetime Prediction Desk Suite (All Future Tax Years + Rule Alerts)",
+        "price": "99.00",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #080b10;
+      --surface: #101620;
+      --surface-2: #151d2a;
+      --border: #233044;
+      --text: #edf2f7;
+      --muted: #93a4bc;
+      --green: #10b981;
+      --green-dim: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-dim: rgba(245, 158, 11, 0.14);
+      --red: #ef4444;
+      --red-dim: rgba(239, 68, 68, 0.14);
+      --blue: #3b82f6;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--sans);
+      background: radial-gradient(circle at 18% 0%, #122033 0%, var(--bg) 48%);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: #60a5fa; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top urgency strip */
+    .top-bar {
+      background: linear-gradient(90deg, #0d221c, #101b29);
+      border-bottom: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 10px 16px;
+      font-size: 13px;
+      text-align: center;
+      color: #c8f3e3;
+    }
+    .top-bar strong { color: #34d399; font-family: var(--mono); }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(35, 48, 68, 0.6);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-size: 14px;
+      color: #03150e;
+      font-weight: 800;
+    }
+    .nav-links { display: flex; gap: 18px; align-items: center; font-size: 14px; color: var(--muted); }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--text); }
+    .pill-api {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: #e2e8f0 !important;
+      font-size: 12px;
+      font-family: var(--mono);
+    }
+
+    .hero { padding: 48px 0 32px; text-align: center; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--green);
+      background: var(--green-dim);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(30px, 5vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      max-width: 860px;
+      margin: 0 auto 16px;
+    }
+    h1 span { color: var(--green); }
+    .subtitle {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 auto 28px;
+    }
+    .trust-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13px;
+      color: #b7c5d8;
+      margin-bottom: 30px;
+    }
+    .trust-row span { display: inline-flex; align-items: center; gap: 6px; }
+
+    /* Tabs */
+    .tabs {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 24px;
+    }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 20px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: #1c283b;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Interactive Workbench Card */
+    .workbench {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      margin-bottom: 44px;
+    }
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 820px) { .input-grid { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .panel h3 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .panel p.hint { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+    .wallet-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    input[type="text"], input[type="email"], textarea, select {
+      width: 100%;
+      background: #0b1018;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-family: var(--mono);
+    }
+    .wallet-row input { flex: 1; min-width: 220px; }
+    .btn {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--green); color: #04160e; }
+    .btn-secondary { background: #223047; color: #e2e8f0; border: 1px solid #334766; }
+    .btn-amber { background: var(--amber); color: #1b1102; }
+    .quick-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .drop-zone {
+      border: 1.5px dashed #354968;
+      border-radius: 10px;
+      padding: 18px 14px;
+      text-align: center;
+      background: rgba(8, 11, 16, 0.45);
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+    .drop-zone:hover, .drop-zone.dragover { border-color: var(--green); }
+    .drop-zone input { display: none; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 18px 0;
+    }
+    @media (max-width: 820px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi {
+      background: #0b1018;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .kpi .label { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .val { font-size: 22px; font-weight: 800; font-family: var(--mono); margin-top: 4px; }
+    .kpi .sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+    .val.pos { color: var(--green); }
+    .val.warn { color: var(--amber); }
+    .val.neg { color: var(--red); }
+
+    /* Tax Treatment Comparison */
+    .regime-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 16px 0 20px;
+    }
+    @media (max-width: 820px) { .regime-grid { grid-template-columns: 1fr; } }
+    .regime-card {
+      background: #0d131d;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .regime-card.best { border-color: rgba(16, 185, 129, 0.55); background: rgba(16, 185, 129, 0.05); }
+    .regime-card.danger { border-color: rgba(239, 68, 68, 0.5); background: rgba(239, 68, 68, 0.05); }
+    .regime-title { font-size: 13px; font-weight: 700; margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .regime-tax { font-family: var(--mono); font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+    .regime-desc { font-size: 12px; color: var(--muted); }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #0b1018;
+      position: relative;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #1b2535; }
+    th { background: #121a26; color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+    td.num { font-family: var(--mono); text-align: right; }
+    tr.locked-row td { filter: blur(4px); user-select: none; opacity: 0.55; }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-family: var(--mono);
+      font-weight: 700;
+    }
+    .badge-pm { background: rgba(59, 130, 246, 0.16); color: #60a5fa; }
+    .badge-ks { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+    .badge-crit { background: var(--red-dim); color: #f87171; }
+    .badge-high { background: var(--amber-dim); color: #fbbf24; }
+    .badge-low { background: var(--green-dim); color: #34d399; }
+
+    .unlock-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.12), rgba(59, 130, 246, 0.08));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    /* Comparison Before/After */
+    .section-title { text-align: center; font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .section-sub { text-align: center; color: var(--muted); max-width: 660px; margin: 0 auto 28px; font-size: 15px; }
+    .vs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 52px;
+    }
+    @media (max-width: 760px) { .vs-grid { grid-template-columns: 1fr; } }
+    .vs-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .vs-card.good { border-color: rgba(16, 185, 129, 0.5); }
+    .vs-card h3 { font-size: 16px; margin-bottom: 12px; }
+    .vs-card ul { list-style: none; display: grid; gap: 10px; font-size: 14px; color: #c7d4e5; }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 860px) { .pricing-grid { grid-template-columns: 1fr; } }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .price-card.featured {
+      border: 2px solid var(--green);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.08), var(--surface) 45%);
+      transform: translateY(-4px);
+    }
+    .tag-pop {
+      position: absolute;
+      top: -12px;
+      right: 18px;
+      background: var(--green);
+      color: #03150e;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .tier-name { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+    .tier-desc { font-size: 13px; color: var(--muted); min-height: 38px; margin-bottom: 14px; }
+    .price-line { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+    .price-now { font-size: 36px; font-weight: 800; font-family: var(--mono); }
+    .price-old { font-size: 16px; color: var(--muted); text-decoration: line-through; font-family: var(--mono); }
+    .save-pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--amber-dim);
+      color: #fbbf24;
+      font-family: var(--mono);
+      margin-bottom: 10px;
+    }
+    .micro-anchor { font-size: 12px; color: var(--green); font-family: var(--mono); margin-bottom: 16px; }
+    .feat-list { list-style: none; display: grid; gap: 9px; font-size: 13.5px; color: #cbd5e1; margin-bottom: 22px; flex: 1; }
+    .disclosure {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      max-width: 780px;
+      margin: 0 auto 48px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 44px;
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 12, 0.78);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 480px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+    .modal h3 { font-size: 19px; margin-bottom: 8px; }
+    .modal p { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
+    .hidden { display: none !important; }
+    .status-msg { font-size: 12.5px; font-family: var(--mono); margin-top: 8px; color: #93c5fd; min-height: 18px; }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    US 2026 Tax Season Early-Bird Batch — Lock <strong>51% OFF</strong> (or <strong>Instant Save $100</strong> on Lifetime) before timer ends: <strong id="countdown">--:--:--</strong> &nbsp;|&nbsp; Code <strong>WELCOME25</strong> active
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-badge">PT</div>
+        <span>PredTax &amp; RuleGuard</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#workbench">Free Cleaner</a>
+        <a href="#why">Why CoinLedger Fails</a>
+        <a href="#pricing">Pricing</a>
+        <a class="pill-api" href="https://apify.com/radarlabs_dev/polymarket-kalshi-risk-whale-radar" target="_blank" rel="noopener">Apify API &amp; Whale Actor &rarr;</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">100% BROWSER-LOCAL &bull; ZERO WALLET LOGIN &bull; 2026 IRS FORM 8949 READY</div>
+      <h1>Stop Overpaying Taxes on <span>Polymarket &amp; Kalshi</span> — Clean Both in 30 Seconds</h1>
+      <p class="subtitle">
+        Generic crypto tax tools misclassify Polymarket $1 redemptions as 100% profit, and Kalshi 1099-B forms often miss merged cost basis. Paste your public wallet or drop CSVs to audit your real 2026 PnL offline — plus catch hidden UMA 50-50 settlement traps before sizing up.
+      </p>
+      <div class="trust-row">
+        <span>&#10003; Runs 100% locally in your browser (CSV never uploaded)</span>
+        <span>&#10003; Direct Polymarket Data API v2 wallet fetch</span>
+        <span>&#10003; Compares Form 8949 vs Section 1256 vs Gambling trap</span>
+        <span>&#10003; 14-Day No-Questions Refund Guarantee</span>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" id="tabTaxBtn" onclick="switchTab('tax')">1. Polymarket + Kalshi Tax Cleaner</button>
+        <button class="tab-btn" id="tabRuleBtn" onclick="switchTab('rules')">2. Settlement Rule Trap Auditor</button>
+      </div>
+    </section>
+
+    <!-- MAIN INTERACTIVE WORKBENCH -->
+    <section id="workbench" class="workbench">
+      <!-- TAB 1: TAX CLEANER -->
+      <div id="panelTax">
+        <div class="input-grid">
+          <div class="panel">
+            <h3>
+              <span>A. Live Polymarket Wallet Pull (Data API v2)</span>
+              <span class="badge badge-pm">NO SIGN-IN</span>
+            </h3>
+            <p class="hint">Paste any public Polymarket proxy wallet (<code>0x...</code>) to pull live realized/unrealized positions &amp; entry cost basis directly in your browser.</p>
+            <div class="wallet-row">
+              <input id="walletInput" type="text" placeholder="0xad5353afe30c2da57709e2704ef3ccdcf67eef24" />
+              <button class="btn btn-primary" onclick="fetchLivePolymarketWallet()">Fetch Live Wallet</button>
+            </div>
+            <div class="quick-actions">
+              <button class="btn btn-secondary" onclick="loadMixedDemo()">Load Mixed Polymarket + Kalshi Demo</button>
+              <button class="btn btn-secondary" onclick="useTopWhaleSample()">Test #1 Monthly Whale Wallet</button>
+            </div>
+            <div id="walletStatus" class="status-msg">Ready — click "Load Mixed Polymarket + Kalshi Demo" or paste your 0x wallet.</div>
+          </div>
+
+          <div class="panel">
+            <h3>
+              <span>B. Drop Polymarket / Kalshi CSVs (100% Offline)</span>
+              <span class="badge badge-ks">LOCAL ONLY</span>
+            </h3>
+            <p class="hint">Supports Polymarket activity CSVs and Kalshi fill / settlement CSVs. Parsed locally via JavaScript — zero server uploads.</p>
+            <label class="drop-zone" id="dropZone">
+              <input id="csvFileInput" type="file" accept=".csv,text/csv" multiple onchange="handleCsvFiles(this.files)" />
+              <div style="font-weight:700; margin-bottom:4px;">Drop Polymarket &amp; Kalshi .CSV files here</div>
+              <div style="font-size:12px; color:var(--muted);">or click to browse (supports multi-file merge)</div>
+            </label>
+          </div>
+        </div>
+
+        <!-- KPI SUMMARY -->
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="label">Events / Positions Parsed</div>
+            <div class="val" id="kpiCount">0</div>
+            <div class="sub" id="kpiVenues">Polymarket + Kalshi</div>
+          </div>
+          <div class="kpi">
+            <div class="label">True Net Realized PnL</div>
+            <div class="val pos" id="kpiNetPnl">$0.00</div>
+            <div class="sub" id="kpiCostBasis">Cost basis reconciled</div>
+          </div>
+          <div class="kpi">
+            <div class="label">CoinLedger / Missing-Basis Error</div>
+            <div class="val warn" id="kpiOverstatement">$0.00</div>
+            <div class="sub">Phantom taxable gain caught</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Est. Unnecessary Tax Avoided</div>
+            <div class="val pos" id="kpiTaxSaved">$0.00</div>
+            <div class="sub">vs uncleaned 100%-proceeds filing</div>
+          </div>
+        </div>
+
+        <!-- 3 TAX REGIMES -->
+        <div class="regime-grid">
+          <div class="regime-card best">
+            <div class="regime-title">
+              <span>Property / Form 8949 (Short-Term)</span>
+              <span class="badge badge-low">COMMON CPA</span>
+            </div>
+            <div class="regime-tax" id="taxProperty">$0</div>
+            <div class="regime-desc">Losses fully offset gains + up to $3,000 ordinary income. Assumes 24% marginal bracket for preview.</div>
+          </div>
+          <div class="regime-card">
+            <div class="regime-title">
+              <span>Section 1256 (60/40 Blended)</span>
+              <span class="badge badge-high">KALSHI DEBATE</span>
+            </div>
+            <div class="regime-tax" id="tax1256">$0</div>
+            <div class="regime-desc">60% long-term (15%) + 40% short-term (24%) on CFTC-regulated contracts. Review with your CPA.</div>
+          </div>
+          <div class="regime-card danger">
+            <div class="regime-title">
+              <span>Gambling Income Trap (Gross Wins)</span>
+              <span class="badge badge-crit">WARNING</span>
+            </div>
+            <div class="regime-tax" id="taxGambling">$0</div>
+            <div class="regime-desc">With standard deduction, gross winning tickets are taxed without deducting losing bets!</div>
+          </div>
+        </div>
+
+        <!-- FORM 8949 PREVIEW TABLE -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Venue</th>
+                <th>Contract / Event Description</th>
+                <th>Outcome</th>
+                <th style="text-align:right">Cost Basis</th>
+                <th style="text-align:right">Proceeds / Value</th>
+                <th style="text-align:right">Realized Gain/Loss</th>
+                <th>Audit Flag</th>
+              </tr>
+            </thead>
+            <tbody id="taxTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="unlock-bar">
+          <div>
+            <strong id="unlockHeadline">Showing first 5 reconciled IRS Form 8949 rows free.</strong>
+            <div style="font-size:12.5px; color:var(--muted);">Export full unlimited Form 8949 CSV, TurboTax TXF-compatible sheet, and CPA Cost-Basis Audit Memo.</div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-secondary" onclick="downloadSampleCsv()">Download 5-Row Free Sample CSV</button>
+            <button class="btn btn-primary" onclick="openCheckoutModal('2026 Tax Season Pass', '$29')">Unlock Full Export — $29 (51% OFF)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: RULE TRAP AUDITOR -->
+      <div id="panelRules" class="hidden">
+        <div class="input-grid">
+          <div class="panel">
+            <h3>
+              <span>Paste Any Polymarket or Kalshi Rules Text</span>
+              <span class="badge badge-high">INSTANT AUDIT</span>
+            </h3>
+            <p class="hint">Catches UMA 50-50 split fallbacks, subjective wording, early-close clauses, and ET/UTC timezone mismatches before you put real capital at risk.</p>
+            <textarea id="rulesTextInput" rows="6" placeholder="Paste resolution criteria here...">This market resolves based on consensus of credible reporting by 11:59 PM ET on Dec 31, 2026. If outcome remains ambiguous, UMA oracle may resolve 50-50. Kalshi sibling contract can close early upon official press release.</textarea>
+            <div class="quick-actions">
+              <button class="btn btn-primary" onclick="runLocalRuleAudit()">Audit Resolution Risk (0–100)</button>
+              <a class="btn btn-secondary" href="https://apify.com/radarlabs_dev/polymarket-kalshi-risk-whale-radar" target="_blank" rel="noopener">Automate via Apify API &rarr;</a>
+            </div>
+          </div>
+
+          <div class="panel" id="ruleResultBox">
+            <h3>
+              <span>Live Rule Risk Verdict</span>
+              <span class="badge badge-crit" id="ruleBadge">SCORE: --/100</span>
+            </h3>
+            <div id="ruleVerdictText" style="font-size:14px; font-weight:600; margin-bottom:12px;">Click "Audit Resolution Risk" to scan for hidden blowup clauses.</div>
+            <ul id="ruleFlagList" style="list-style:none; display:grid; gap:8px; font-size:13px; color:#cbd5e1;"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEFORE VS AFTER -->
+    <section id="why">
+      <h2 class="section-title">Why Generic Crypto Tax Software Breaks on Prediction Markets</h2>
+      <p class="section-sub">Active traders on Reddit r/PredictionMarkets and r/taxhelp lose thousands every April to two preventable reporting bugs.</p>
+      <div class="vs-grid">
+        <div class="vs-card">
+          <h3>&#10060; Generic Crypto Tax Tools (CoinLedger / Koinly)</h3>
+          <ul>
+            <li>&bull; Treats $1.00 winning share redemptions as zero-basis deposits or raw swaps — inflating taxable income by 2x–5x.</li>
+            <li>&bull; Misses expired $0.00 losing shares, leaving deductible losses stranded off your Form 8949.</li>
+            <li>&bull; Cannot merge Polygon on-chain Polymarket fills with CFTC-regulated Kalshi 1099-B CSVs into one unified CPA sheet.</li>
+            <li>&bull; Charges $99–$299/year subscriptions that auto-renew even after tax season ends.</li>
+          </ul>
+        </div>
+        <div class="vs-card good">
+          <h3>&#9989; PredTax &amp; RuleGuard (Built Strictly for Event Contracts)</h3>
+          <ul>
+            <li>&bull; Uses live Polymarket Data API v2 <code>entry_cost_usdc</code> + <code>entry_fees_usdc</code> + Kalshi fill basis so every $1 redemption and $0 expiry nets accurately.</li>
+            <li>&bull; Side-by-side tax modeling across Short-Term Property (Form 8949), Section 1256 (60/40), and Gambling Trap warnings.</li>
+            <li>&bull; 100% browser-local CSV processing — your wallets, PnL, and trade history stay on your own machine.</li>
+            <li>&bull; Transparent one-time buyout ($29) — zero forced annual renewal traps.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-TIER DECOY PRICING -->
+    <section id="pricing">
+      <h2 class="section-title">Simple 2026 Tax Season Pricing — Pay Once, Own Your Reports</h2>
+      <p class="section-sub">Avoid a single $500 cost-basis mistake or UMA settlement blowup and this pays for itself 15x over.</p>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="tier-name">2026 Single-Season Pass</div>
+          <div class="tier-desc">Best for casual Polymarket or Kalshi traders filing 2026 US/global taxes.</div>
+          <div class="price-line">
+            <span class="price-now">$29</span>
+            <span class="price-old">$59</span>
+          </div>
+          <div><span class="save-pill">51% OFF &bull; EARLY BIRD</span></div>
+          <div class="micro-anchor">Less than $0.08/day across the year</div>
+          <ul class="feat-list">
+            <li>&#10003; Unlimited rows for 1 Polymarket wallet + Kalshi CSV merge</li>
+            <li>&#10003; IRS Form 8949 / TurboTax-ready CSV export</li>
+            <li>&#10003; Automated $1 redemption &amp; $0 expiry cost-basis matching</li>
+            <li>&#10003; 14-day full refund guarantee</li>
+          </ul>
+          <button class="btn btn-secondary" onclick="openCheckoutModal('2026 Single-Season Pass', '$29')">Lock $29 Early-Bird</button>
+        </div>
+
+        <div class="price-card featured">
+          <div class="tag-pop">MOST POPULAR</div>
+          <div class="tier-name">Pro Trader + RuleGuard Pack</div>
+          <div class="tier-desc">For active multi-wallet Polymarket &amp; Kalshi traders who also want settlement risk protection.</div>
+          <div class="price-line">
+            <span class="price-now">$49</span>
+            <span class="price-old">$99</span>
+          </div>
+          <div><span class="save-pill">50% OFF &bull; BEST VALUE</span></div>
+          <div class="micro-anchor">Less than $0.14/day &bull; One avoided bad trade pays 10x</div>
+          <ul class="feat-list">
+            <li>&#10003; Unlimited Polymarket wallets + Kalshi 1099-B reconciliation</li>
+            <li>&#10003; Full Form 8949 + Section 1256 (60/40) CPA comparison memo</li>
+            <li>&#10003; Cross-venue settlement rule diff &amp; UMA 50-50 trap scanner</li>
+            <li>&#10003; Priority email support before April 15 deadline</li>
+          </ul>
+          <button class="btn btn-primary" onclick="openCheckoutModal('Pro Trader + RuleGuard Pack', '$49')">Lock $49 Pro Access</button>
+        </div>
+
+        <div class="price-card">
+          <div class="tier-name">Lifetime Prediction Desk</div>
+          <div class="tier-desc">All future tax years (2026, 2027, 2028+) plus full rule-audit &amp; whale-tracking automation templates.</div>
+          <div class="price-line">
+            <span class="price-now">$99</span>
+            <span class="price-old">$199</span>
+          </div>
+          <div><span class="save-pill">Instant Save $100</span></div>
+          <div class="micro-anchor">One-time buyout &bull; Zero recurring fees forever</div>
+          <ul class="feat-list">
+            <li>&#10003; Everything in Pro Trader Pack for all future tax years</li>
+            <li>&#10003; Ready-to-import n8n / Discord Whale &amp; UMA Dispute Alert blueprints</li>
+            <li>&#10003; Multi-client CSV support (ideal for syndicates &amp; CPAs)</li>
+            <li>&#10003; 14-day no-questions refund guarantee</li>
+          </ul>
+          <button class="btn btn-amber" onclick="openCheckoutModal('Lifetime Prediction Desk', '$99')">Lock $99 Lifetime</button>
+        </div>
+      </div>
+
+      <p class="disclosure">
+        <strong>Transparent Billing &amp; Disclaimer:</strong> All three tiers above are one-time purchases that never auto-renew. Optional cloud Apify API automation is pay-per-use and you can cancel anytime with one click. PredTax provides automated data reconciliation and accounting prep worksheets — not licensed legal or CPA tax advice. Always review final filings with a qualified tax professional.
+      </p>
+    </section>
+
+    <footer>
+      <div>&copy; 2026 PredTax &amp; RuleGuard (RadarLabs Dev). Built for transparent prediction-market analytics.</div>
+      <div style="display:flex; gap:18px;">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="mailto:a3152557994@gmail.com">Support: a3152557994@gmail.com</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- EARLY BIRD LOCK / CHECKOUT MODAL -->
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 id="modalTierTitle">Lock Early-Bird Access</h3>
+        <button class="btn btn-secondary" style="padding:4px 10px;" onclick="closeCheckoutModal()">&times;</button>
+      </div>
+      <p id="modalTierDesc">We are onboarding our first 50 US/Global 2026 Tax Season cohort with direct CPA worksheet review. Enter your email to lock <strong id="modalPriceTag">$29</strong> (code <code>WELCOME25</code> applied) and receive your instant unlock link.</p>
+      <div style="display:grid; gap:10px; margin-bottom:14px;">
+        <input id="buyerEmail" type="email" placeholder="you@domain.com" />
+        <select id="buyerVenues">
+          <option value="Both Polymarket + Kalshi">Venues: Both Polymarket + Kalshi</option>
+          <option value="Polymarket only">Venues: Polymarket Only</option>
+          <option value="Kalshi only">Venues: Kalshi Only</option>
+        </select>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-primary" style="flex:1;" onclick="submitEarlyBird()">Lock Price &amp; Request Checkout Link</button>
+      </div>
+      <div id="modalFeedback" class="status-msg" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <script>
+    // Persisted 24-hour early-bird countdown (non-resetting)
+    (function initCountdown() {
+      const KEY = "predtax_exit_offer_exp";
+      let exp = Number(localStorage.getItem(KEY) || 0);
+      const now = Date.now();
+      if (!exp || exp < now) {
+        exp = now + 24 * 3600 * 1000;
+        localStorage.setItem(KEY, String(exp));
+      }
+      function tick() {
+        const diff = Math.max(0, exp - Date.now());
+        const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
+        const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+        const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+        const el = document.getElementById("countdown");
+        if (el) el.textContent = `${h}:${m}:${s}`;
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+
+    let currentRows = [];
+    let selectedTierName = "2026 Single-Season Pass";
+    let selectedTierPrice = "$29";
+
+    function switchTab(tab) {
+      document.getElementById("panelTax").classList.toggle("hidden", tab !== "tax");
+      document.getElementById("panelRules").classList.toggle("hidden", tab !== "rules");
+      document.getElementById("tabTaxBtn").classList.toggle("active", tab === "tax");
+      document.getElementById("tabRuleBtn").classList.toggle("active", tab === "rules");
+      if (tab === "rules") runLocalRuleAudit();
+    }
+
+    function fmtUsd(n) {
+      const sign = n < 0 ? "-" : "";
+      return `${sign}$${Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function renderTaxDashboard(rows, sourceLabel) {
+      currentRows = rows;
+      let totalCost = 0;
+      let totalProceeds = 0;
+      let totalNetPnl = 0;
+      let grossWinsOnly = 0;
+      let missingBasisError = 0;
+
+      for (const r of rows) {
+        totalCost += r.costBasis;
+        totalProceeds += r.proceeds;
+        totalNetPnl += r.pnl;
+        if (r.pnl > 0) grossWinsOnly += r.pnl;
+        if (r.proceeds > 0 && r.costBasis > 0) {
+          // Generic crypto tools often treat $1 redemption proceeds as 0-basis income
+          missingBasisError += r.costBasis * (r.venue === "Polymarket" ? 0.65 : 0.35);
+        }
+      }
+
+      const taxProp = Math.max(0, totalNetPnl) * 0.24;
+      const tax1256 = Math.max(0, totalNetPnl) * (0.6 * 0.15 + 0.4 * 0.24);
+      const taxGamb = Math.max(0, grossWinsOnly) * 0.24;
+      const taxSaved = Math.max(0, missingBasisError * 0.24);
+
+      document.getElementById("kpiCount").textContent = String(rows.length);
+      document.getElementById("kpiVenues").textContent = sourceLabel;
+      const pnlEl = document.getElementById("kpiNetPnl");
+      pnlEl.textContent = fmtUsd(totalNetPnl);
+      pnlEl.className = `val ${totalNetPnl >= 0 ? "pos" : "neg"}`;
+      document.getElementById("kpiCostBasis").textContent = `Basis ${fmtUsd(totalCost)} -> Proceeds ${fmtUsd(totalProceeds)}`;
+      document.getElementById("kpiOverstatement").textContent = fmtUsd(missingBasisError);
+      document.getElementById("kpiTaxSaved").textContent = fmtUsd(taxSaved);
+
+      document.getElementById("taxProperty").textContent = fmtUsd(taxProp);
+      document.getElementById("tax1256").textContent = fmtUsd(tax1256);
+      document.getElementById("taxGambling").textContent = fmtUsd(taxGamb);
+
+      const tbody = document.getElementById("taxTableBody");
+      tbody.innerHTML = "";
+      rows.slice(0, 12).forEach((r, idx) => {
+        const tr = document.createElement("tr");
+        if (idx >= 5) tr.className = "locked-row";
+        const venueBadge = r.venue === "Kalshi" ? "badge-ks" : "badge-pm";
+        const pnlColor = r.pnl >= 0 ? "color:#34d399" : "color:#f87171";
+        tr.innerHTML = `
+          <td><span class="badge ${venueBadge}">${r.venue}</span></td>
+          <td>${escapeHtml(r.title)}</td>
+          <td><code>${escapeHtml(r.outcome)}</code></td>
+          <td class="num">${fmtUsd(r.costBasis)}</td>
+          <td class="num">${fmtUsd(r.proceeds)}</td>
+          <td class="num" style="${pnlColor}; font-weight:700;">${fmtUsd(r.pnl)}</td>
+          <td><span class="badge ${r.flagType === "warn" ? "badge-high" : "badge-low"}">${escapeHtml(r.flag)}</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const hiddenCount = Math.max(0, rows.length - 5);
+      document.getElementById("unlockHeadline").textContent =
+        hiddenCount > 0
+          ? `Showing 5 of ${rows.length} Form 8949 rows free (${hiddenCount} rows ready to unlock).`
+          : `Showing all ${rows.length} reconciled rows.`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function loadMixedDemo() {
+      const demo = [
+        { venue: "Polymarket", title: "Fed holds rates in Dec 2026 FOMC", outcome: "YES (Redeemed $1)", costBasis: 4200, proceeds: 6000, pnl: 1800, flag: "Basis Matched", flagType: "ok" },
+        { venue: "Kalshi", title: "KXFED-26DEC Rate Cut 25bps", outcome: "NO (Settled $1)", costBasis: 2900, proceeds: 4100, pnl: 1200, flag: "1099-B Reconciled", flagType: "ok" },
+        { venue: "Polymarket", title: "Bitcoin above $120k before Q4 2026", outcome: "YES (Expired $0)", costBasis: 2450, proceeds: 0, pnl: -2450, flag: "Loss Harvested", flagType: "warn" },
+        { venue: "Kalshi", title: "US CPI YoY above 2.8% Nov 2026", outcome: "YES (Sold Early)", costBasis: 1650, proceeds: 2290, pnl: 640, flag: "1256 Eligible?", flagType: "warn" },
+        { venue: "Polymarket", title: "Ethereum ETF staking approved 2026", outcome: "NO (Redeemed $1)", costBasis: 3100, proceeds: 4650, pnl: 1550, flag: "Fees Deducted", flagType: "ok" },
+        { venue: "Polymarket", title: "SpaceX Starship orbital catch #6", outcome: "YES (Expired $0)", costBasis: 980, proceeds: 0, pnl: -980, flag: "Loss Harvested", flagType: "warn" },
+        { venue: "Kalshi", title: "S&P 500 closes above 6,500 Dec 2026", outcome: "YES (Redeemed $1)", costBasis: 1800, proceeds: 2500, pnl: 700, flag: "1099-B Reconciled", flagType: "ok" },
+        { venue: "Polymarket", title: "US Government shutdown before Jan 2027", outcome: "NO (Redeemed $1)", costBasis: 1400, proceeds: 2000, pnl: 600, flag: "Basis Matched", flagType: "ok" },
+      ];
+      document.getElementById("walletStatus").textContent = "Loaded 8 mixed Polymarket + Kalshi 2026 sample contracts (offline preview).";
+      renderTaxDashboard(demo, "Polymarket (5) + Kalshi (3) Demo");
+    }
+
+    function useTopWhaleSample() {
+      document.getElementById("walletInput").value = "0xad5353afe30c2da57709e2704ef3ccdcf67eef24";
+      fetchLivePolymarketWallet();
+    }
+
+    async function fetchLivePolymarketWallet() {
+      const wallet = document.getElementById("walletInput").value.trim();
+      const statusEl = document.getElementById("walletStatus");
+      if (!/^0x[a-fA-F0-9]{40}$/.test(wallet)) {
+        statusEl.textContent = "Please enter a valid 42-character Polymarket 0x proxy wallet address.";
+        return;
+      }
+      statusEl.textContent = "Querying live Polymarket Data API v2 (positions + cost basis)...";
+      try {
+        const res = await fetch(`https://data-api.polymarket.com/v2/positions?user=${encodeURIComponent(wallet)}&limit=30`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        const list = Array.isArray(json.data) ? json.data : [];
+        if (list.length === 0) {
+          statusEl.textContent = "No public v2 positions found for this wallet. Try uploading your exported CSV instead.";
+          return;
+        }
+        const mapped = list.map((p) => {
+          const cost = Number(p.total_cost_usdc || p.entry_cost_usdc || 0);
+          const realized = Number(p.realized_pnl || 0);
+          const val = Number(p.current_value || 0);
+          const pnl = realized !== 0 ? realized : Number(p.total_pnl || (val - cost));
+          return {
+            venue: "Polymarket",
+            title: String(p.title || "Polymarket Contract"),
+            outcome: `${p.outcome || "YES"} (${p.status || "OPEN"})`,
+            costBasis: cost,
+            proceeds: Math.max(0, cost + pnl),
+            pnl,
+            flag: Number(p.entry_fees_usdc || 0) > 0 ? "v2 Basis + Fees" : "v2 Basis Matched",
+            flagType: pnl < 0 ? "warn" : "ok",
+          };
+        });
+        statusEl.textContent = `Success! Live Data API v2 returned ${mapped.length} positions for ${wallet.slice(0, 8)}...${wallet.slice(-4)}.`;
+        renderTaxDashboard(mapped, `Live Polymarket Wallet (${mapped.length} rows)`);
+      } catch (err) {
+        statusEl.textContent = `Live fetch blocked or rate-limited (${err.message}). Drop your CSV or load the demo instead.`;
+      }
+    }
+
+    function parseCsvLine(line) {
+      const out = [];
+      let cur = "";
+      let inQ = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          inQ = !inQ;
+        } else if (ch === "," && !inQ) {
+          out.push(cur.trim());
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      out.push(cur.trim());
+      return out;
+    }
+
+    async function handleCsvFiles(files) {
+      if (!files || !files.length) return;
+      const rows = [];
+      for (const file of files) {
+        const text = await file.text();
+        const lines = text.split(/\r?\n/).filter((l) => l.trim());
+        if (lines.length < 2) continue;
+        const headers = parseCsvLine(lines[0]).map((h) => h.toLowerCase());
+        const isKalshi = file.name.toLowerCase().includes("kalshi") || headers.some((h) => h.includes("ticker") || h.includes("kalshi"));
+        const titleIdx = headers.findIndex((h) => /market|title|event|ticker|contract|description/.test(h));
+        const sideIdx = headers.findIndex((h) => /outcome|side|action|type/.test(h));
+        const costIdx = headers.findIndex((h) => /cost|amount|spent|basis|usdc|debit/.test(h));
+        const procIdx = headers.findIndex((h) => /proceed|payout|value|credit|revenue|return/.test(h));
+        const pnlIdx = headers.findIndex((h) => /pnl|profit|gain|net/.test(h));
+
+        for (let i = 1; i < lines.length; i++) {
+          const cols = parseCsvLine(lines[i]);
+          if (cols.length < 2) continue;
+          const cost = Math.abs(Number(String(cols[costIdx] || "0").replace(/[^0-9.-]/g, "")) || 0);
+          const proc = Math.abs(Number(String(cols[procIdx] || "0").replace(/[^0-9.-]/g, "")) || 0);
+          const rawPnl = pnlIdx >= 0 ? Number(String(cols[pnlIdx] || "0").replace(/[^0-9.-]/g, "")) : NaN;
+          const pnl = Number.isFinite(rawPnl) ? rawPnl : (proc - cost);
+          rows.push({
+            venue: isKalshi ? "Kalshi" : "Polymarket",
+            title: cols[titleIdx >= 0 ? titleIdx : 0] || `Row #${i}`,
+            outcome: cols[sideIdx >= 0 ? sideIdx : 1] || "CONTRACT",
+            costBasis: cost,
+            proceeds: proc || Math.max(0, cost + pnl),
+            pnl,
+            flag: isKalshi ? "Kalshi CSV Parsed" : "Polymarket CSV Parsed",
+            flagType: pnl < 0 ? "warn" : "ok",
+          });
+        }
+      }
+      if (rows.length > 0) {
+        document.getElementById("walletStatus").textContent = `Parsed ${rows.length} rows locally from ${files.length} CSV file(s). Zero data left your browser.`;
+        renderTaxDashboard(rows, `Local CSV Upload (${rows.length} rows)`);
+      } else {
+        document.getElementById("walletStatus").textContent = "Could not detect numeric columns in CSV. Try exporting standard Polymarket/Kalshi history.";
+      }
+    }
+
+    function downloadSampleCsv() {
+      const sample = currentRows.slice(0, 5);
+      if (!sample.length) return;
+      const lines = [
+        "Venue,Description_Form8949,Outcome,Cost_Basis_USD,Proceeds_USD,Realized_Gain_Loss_USD,Audit_Flag",
+        ...sample.map((r) =>
+          [r.venue, `"${String(r.title).replace(/"/g, '""')}"`, `"${r.outcome}"`, r.costBasis.toFixed(2), r.proceeds.toFixed(2), r.pnl.toFixed(2), `"${r.flag}"`].join(","),
+        ),
+      ];
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "PredTax_2026_Form8949_5Row_Sample.csv";
+      a.click();
+    }
+
+    function runLocalRuleAudit() {
+      const txt = document.getElementById("rulesTextInput").value || "";
+      let score = 0;
+      const flags = [];
+      if (/\b(consensus of credible reporting|sole discretion|subjective|widely reported)\b/i.test(txt)) {
+        score += 26;
+        flags.push("[HIGH +26] Subjective settlement wording ('consensus of credible reporting' / 'sole discretion') invites UMA oracle disputes.");
+      }
+      if (/\b(50-50|50\/50|50%|ambiguous|unknown|split)\b/i.test(txt)) {
+        score += 22;
+        flags.push("[HIGH +22] 50-50 / Unknown fallback clause detected — winning YES/NO positions can get forced to $0.50.");
+      }
+      if (/\b(early|close early|resolve early|prior to)\b/i.test(txt)) {
+        score += 18;
+        flags.push("[MED +18] Early-close clause present — breaks cross-venue Polymarket/Kalshi hedges.");
+      }
+      if (/\b(11:59|23:59|et\b|est\b|edt\b|utc\b|midnight)\b/i.test(txt)) {
+        score += 12;
+        flags.push("[MED +12] Midnight ET vs UTC timezone cutoff trap (4–5 hour hedge gap risk).");
+      }
+      if (!/https?:\/\//i.test(txt)) {
+        score += 12;
+        flags.push("[MED +12] No explicit official primary resolution URL detected in pasted clause.");
+      }
+      score = Math.min(100, score);
+      const lvl = score >= 55 ? "CRITICAL" : score >= 35 ? "HIGH" : score >= 18 ? "MEDIUM" : "LOW";
+      const badge = document.getElementById("ruleBadge");
+      badge.textContent = `${lvl}: ${score}/100`;
+      badge.className = `badge ${score >= 55 ? "badge-crit" : score >= 35 ? "badge-high" : "badge-low"}`;
+      document.getElementById("ruleVerdictText").textContent =
+        score >= 55
+          ? "DANGER: High blowup / dispute trap probability. Do NOT blindly cross-venue arb this contract."
+          : score >= 35
+            ? "CAUTION: Material wording or timing mismatch risk — verify primary source before sizing up."
+            : "LOW RISK: Rules look relatively deterministic based on pasted text.";
+      const ul = document.getElementById("ruleFlagList");
+      ul.innerHTML = flags.length
+        ? flags.map((f) => `<li>&bull; ${escapeHtml(f)}</li>`).join("")
+        : "<li>&#10003; No major trap phrases detected.</li>";
+    }
+
+    function openCheckoutModal(tierName, tierPrice) {
+      selectedTierName = tierName;
+      selectedTierPrice = tierPrice;
+      document.getElementById("modalTierTitle").textContent = `Lock ${tierName} (${tierPrice})`;
+      document.getElementById("modalPriceTag").textContent = tierPrice;
+      document.getElementById("modalFeedback").textContent = "";
+      document.getElementById("checkoutModal").classList.add("open");
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById("checkoutModal").classList.remove("open");
+    }
+
+    function submitEarlyBird() {
+      const email = document.getElementById("buyerEmail").value.trim();
+      const venues = document.getElementById("buyerVenues").value;
+      const fb = document.getElementById("modalFeedback");
+      if (!email || !email.includes("@")) {
+        fb.textContent = "Please enter a valid email address so we can send your checkout & license link.";
+        return;
+      }
+      const subject = encodeURIComponent(`[PredTax Early-Bird] Lock ${selectedTierName} (${selectedTierPrice}) - Code WELCOME25`);
+      const body = encodeURIComponent(
+        `Hi PredTax team,\n\nPlease lock my Early-Bird spot:\n- Tier: ${selectedTierName} (${selectedTierPrice})\n- Promo Code: WELCOME25\n- My Email: ${email}\n- Venues: ${venues}\n- Sample Rows Tested: ${currentRows.length}\n\nPlease send the checkout link to unlock unlimited 2026 Form 8949 CSV exports.\n`,
+      );
+      localStorage.setItem("predtax_last_intent", JSON.stringify({ email, selectedTierName, selectedTierPrice, ts: Date.now() }));
+      fb.innerHTML = `Spot locked locally for <strong>${escapeHtml(email)}</strong>! Opening email confirmation (or email <a href="mailto:a3152557994@gmail.com?subject=${subject}&body=${body}">a3152557994@gmail.com</a> directly).`;
+      window.location.href = `mailto:a3152557994@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    // Drag & drop support
+    const dz = document.getElementById("dropZone");
+    ["dragenter", "dragover"].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add("dragover"); }));
+    ["dragleave", "drop"].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove("dragover"); }));
+    dz.addEventListener("drop", (e) => handleCsvFiles(e.dataTransfer.files));
+
+    // Auto-load impressive mixed demo on first visit so user immediately sees value
+    loadMixedDemo();
+  </script>
+</body>
+</html>

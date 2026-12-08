@@ -1,12 +1,12 @@
 # Polymarket & Kalshi Scraper: Resolution Risk, Rules Diff & Whale Tracker
 
-> **Built for 2026 Prediction Market APIs** — Uses **Polymarket Gamma API + Data API v2** (no deprecated `410 Gone` v1 routes) and **Kalshi Trade API v2 `_dollars`/`_fp` fields**. Lightweight pure-HTTP engine (`128MB` RAM, no slow headless browser).
+> **One missed settlement clause—a hidden UMA 50/50 split fallback, a Kalshi early-close trigger, or an ET-vs-UTC midnight mismatch—can turn a "guaranteed" 8¢ arbitrage or high-conviction bet into an instant 50%–100% wipeout.**
 
-## Why Traders, Quant Bots & AI Agents Use This Actor
+Standard price scrapers only dump YES/NO odds while leaving traders and quant bots blind to resolution traps and smart-money exits. **Polymarket & Kalshi Risk & Whale Radar** audits active markets for blowup settlement rules (`0–100` Risk Score), catches fake cross-venue arbitrage mismatches, and tracks live positions of top-PnL whales before you put capital at risk—starting at **$0.005 per market audited** with zero monthly subscription lock-in.
 
-Most Polymarket / Kalshi scrapers only dump raw YES/NO prices — and many broke after Polymarket retired Data API v1 (`410 Gone`) and Kalshi migrated to `_dollars` / `_fp` fields.
+## How It Works Under the Hood (Technical Proof)
 
-This Actor focuses on **what actually makes or blows up money in prediction markets**:
+Built for **2026 Prediction Market APIs** — runs on **Polymarket Gamma API + Data API v2** (no deprecated `410 Gone` v1 routes) and **Kalshi Trade API v2 `_dollars`/`_fp` fields** using a lightweight pure-HTTP engine (`128–256 MB` RAM, zero slow headless browser):
 
 1. **Resolution Rules Risk Auditor (`0–100` Risk Score)**
    - Scans active high-volume markets across **Polymarket** and **Kalshi** for hidden blowup clauses:

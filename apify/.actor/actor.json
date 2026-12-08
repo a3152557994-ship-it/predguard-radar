@@ -2,9 +2,9 @@
   "actorSpecification": 1,
   "name": "polymarket-kalshi-risk-whale-radar",
   "title": "Polymarket & Kalshi Scraper: Rule Risk & Whale Tracker",
-  "description": "Polymarket (Data API v2 + Gamma) & Kalshi v2 scraper: audits settlement rules for UMA 50-50 traps & early-close risks, detects cross-venue rule divergence, and tracks top PnL whales. Pure HTTP (128MB), MCP & n8n ready.",
+  "description": "Stop losing bankroll to hidden UMA 50/50 split traps, early-close clauses, or fake cross-venue arbs that blow up on settlement day. Audit Polymarket & Kalshi rule risk, catch rule mismatches, and track top profitable whales before entering—from $0.005/market.",
   "version": "1.0",
-  "categories": ["BUSINESS", "AUTOMATION", "DEVELOPER_TOOLS"],
+  "categories": ["AGENTS", "AUTOMATION", "DEVELOPER_TOOLS"],
   "minMemoryMbytes": 128,
   "maxMemoryMbytes": 512,
   "meta": {

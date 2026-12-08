@@ -1065,13 +1065,17 @@
         : "<li>&#10003; No major trap phrases detected.</li>";
     }
 
+    const WHOP_CHECKOUT_URLS = {
+      "$29": "https://whop.com/checkout/plan_sQwyb0Napn5qf/",
+      "$49": "https://whop.com/checkout/plan_6HfHUfVWkjDMQ/",
+      "$99": "https://whop.com/checkout/plan_bNEKMzsGc97LD/",
+    };
+
     function openCheckoutModal(tierName, tierPrice) {
-      selectedTierName = tierName;
-      selectedTierPrice = tierPrice;
-      document.getElementById("modalTierTitle").textContent = `Lock ${tierName} (${tierPrice})`;
-      document.getElementById("modalPriceTag").textContent = tierPrice;
-      document.getElementById("modalFeedback").textContent = "";
-      document.getElementById("checkoutModal").classList.add("open");
+      const checkoutUrl =
+        WHOP_CHECKOUT_URLS[tierPrice] ||
+        "https://whop.com/predtax-ruleguard/predtax-pro-2026-polymarket-kalshi-form-8949-tax-cleaner";
+      window.open(checkoutUrl, "_blank", "noopener,noreferrer");
     }
 
     function closeCheckoutModal() {

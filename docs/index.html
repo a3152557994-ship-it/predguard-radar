@@ -468,6 +468,9 @@
   </style>
 </head>
 <body>
+  <div id="paidSuccessBanner" style="display:none;background:#064e3b;border-bottom:2px solid #34d399;padding:12px 16px;text-align:center;font-size:14px;color:#ecfdf5;">
+    &#9989; <strong>Payment Confirmed on Creem!</strong> Your unlimited offline PredTax 2026 ZIP archive is unlocked immediately in your Creem receipt tab &amp; confirmation email (need help? Email <a href="mailto:a3152557994@gmail.com" style="color:#fde68a;text-decoration:underline;">a3152557994@gmail.com</a>).
+  </div>
   <div class="top-bar">
     US 2026 Tax Season Early-Bird Batch — Lock <strong>51% OFF</strong> (or <strong>Instant Save $100</strong> on Lifetime) before timer ends: <strong id="countdown">--:--:--</strong> &nbsp;|&nbsp; Code <strong>WELCOME25</strong> active
   </div>
@@ -1065,18 +1068,26 @@
         : "<li>&#10003; No major trap phrases detected.</li>";
     }
 
-    const WHOP_CHECKOUT_URLS = {
-      "$29": "https://whop.com/checkout/plan_sQwyb0Napn5qf/",
-      "$49": "https://whop.com/checkout/plan_6HfHUfVWkjDMQ/",
-      "$99": "https://whop.com/checkout/plan_bNEKMzsGc97LD/",
+    const CREEM_CHECKOUT_URLS = {
+      "$29": "https://www.creem.io/payment/prod_4cHdiVheXuxc39wl59XoM0",
+      "$49": "https://www.creem.io/payment/prod_4mYRjlnOwekFHpEgMyrCG1",
+      "$99": "https://www.creem.io/payment/prod_5wDUZRwDEciMfNUyWrQDWC",
     };
 
     function openCheckoutModal(tierName, tierPrice) {
       const checkoutUrl =
-        WHOP_CHECKOUT_URLS[tierPrice] ||
-        "https://whop.com/predtax-ruleguard/predtax-pro-2026-polymarket-kalshi-form-8949-tax-cleaner";
+        CREEM_CHECKOUT_URLS[tierPrice] ||
+        "https://www.creem.io/payment/prod_4mYRjlnOwekFHpEgMyrCG1";
       window.open(checkoutUrl, "_blank", "noopener,noreferrer");
     }
+
+    (function checkPaidRedirect() {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get("paid") || p.get("checkout_id") || p.get("order_id")) {
+        const b = document.getElementById("paidSuccessBanner");
+        if (b) b.style.display = "block";
+      }
+    })();
 
     function closeCheckoutModal() {
       document.getElementById("checkoutModal").classList.remove("open");

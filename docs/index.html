@@ -347,6 +347,71 @@
       border: 1px solid rgba(16, 185, 129, 0.35);
     }
 
+    /* Free 2026 Briefing Showcase */
+    .briefing-wrap {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.08), rgba(15, 23, 42, 0.92) 55%);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 52px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.38);
+    }
+    .briefing-audio-card {
+      background: #0b1018;
+      border: 1px solid #22324a;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      display: grid;
+      gap: 12px;
+    }
+    .briefing-audio-card audio {
+      width: 100%;
+      height: 42px;
+      border-radius: 8px;
+    }
+    .briefing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 820px) { .briefing-grid { grid-template-columns: 1fr; } }
+    .briefing-visual-card {
+      background: #0b1018;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .briefing-thumb {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid #26354d;
+      display: block;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .briefing-thumb.zoomable { cursor: zoom-in; }
+    .briefing-thumb.zoomable:hover { transform: scale(1.012); border-color: var(--green); }
+    .zoom-modal-box {
+      background: #0b1018;
+      border: 1px solid #2c3e5a;
+      border-radius: 16px;
+      max-width: 1120px;
+      width: 96%;
+      padding: 16px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78);
+    }
+    .zoom-modal-box img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+    }
+
     /* Comparison Before/After */
     .section-title { text-align: center; font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
     .section-sub { text-align: center; color: var(--muted); max-width: 660px; margin: 0 auto 28px; font-size: 15px; }
@@ -483,6 +548,7 @@
       </div>
       <nav class="nav-links">
         <a href="#workbench">Free Cleaner</a>
+        <a href="#briefing">Free 2026 Briefing</a>
         <a href="#why">Why CoinLedger Fails</a>
         <a href="#pricing">Pricing</a>
         <a class="pill-api" href="https://apify.com/radarlabs_dev/polymarket-kalshi-risk-whale-radar" target="_blank" rel="noopener">Apify API &amp; Whale Actor &rarr;</a>
@@ -654,6 +720,62 @@
       </div>
     </section>
 
+    <!-- FREE 2026 TAX & SETTLEMENT BRIEFING SHOWCASE -->
+    <section id="briefing" class="briefing-wrap">
+      <div style="text-align:center; margin-bottom:20px;">
+        <span class="badge badge-low" style="margin-bottom:8px;">NEW 2026 EXECUTIVE RESEARCH BRIEFING</span>
+        <h2 class="section-title" style="margin-bottom:8px;">Free 2026 Tax &amp; Settlement Briefing (Audio Podcast + Visual Mind Map)</h2>
+        <p class="section-sub" style="margin-bottom:0;">
+          Stream our 95-second executive audio highlight and inspect the 2026 prediction-market survival taxonomy free. Full 14-slide 16:9 Audit Survival Deck (PDF), high-res Mind Map, and 23-minute Deep-Dive Podcast MP3 unlock immediately inside every $29 / $49 / $99 ZIP download.
+        </p>
+      </div>
+
+      <div class="briefing-audio-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <div style="font-size:11.5px; font-family:var(--mono); color:var(--green); font-weight:700; letter-spacing:0.04em;">TWO-HOST ENGLISH DEEP-DIVE AUDIO PREVIEW &bull; 44.1KHZ STEREO</div>
+            <div style="font-size:15.5px; font-weight:700; margin-top:3px;">Listen Free (1:35 Highlight): Why $1 Polymarket Redemptions Trigger 2x&ndash;5x Phantom Taxes &amp; UMA 50-50 Blowups</div>
+          </div>
+          <a href="#pricing" class="btn btn-secondary" style="font-size:12.5px; padding:8px 13px;">Full 23:44 MP3 Included in All Paid ZIPs &rarr;</a>
+        </div>
+        <audio controls preload="metadata" src="assets/predtax-2026-briefing-preview.mp3">
+          Your browser does not support HTML5 audio playback.
+        </audio>
+      </div>
+
+      <div class="briefing-grid">
+        <div class="briefing-visual-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong style="font-size:15px;">2026 Audit Survival Slide Deck (14-Slide 16:9 PDF)</strong>
+            <span class="badge badge-pm">BONUS PDF</span>
+          </div>
+          <img class="briefing-thumb" src="assets/predtax-2026-deck-preview.jpg" alt="2026 Prediction Market Tax and Audit Survival Slide Deck PDF Preview" loading="lazy" />
+          <div style="font-size:13px; color:var(--muted); flex:1;">
+            Covers ERC-1155 $1.00 cost-basis matching, the 3.37x CoinLedger phantom-gain case study, Form 8949 vs Section 1256 (60/40) vs IRC Section 165(d) Gambling AGI wipeout, and the 5 cross-venue UMA rule blowups.
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding-top:4px;">
+            <span style="font-size:12px; font-family:var(--mono); color:var(--green);">Unlocked inside $29 / $49 / $99 ZIPs</span>
+            <a href="#pricing" class="btn btn-primary" style="font-size:12.5px; padding:7px 13px;">Get Full 14-Slide PDF + Tool</a>
+          </div>
+        </div>
+
+        <div class="briefing-visual-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong style="font-size:15px;">Prediction Market Tax &amp; Rule Trap Mind Map</strong>
+            <span class="badge badge-ks">CLICK TO ZOOM</span>
+          </div>
+          <img class="briefing-thumb zoomable" src="assets/predtax-2026-mindmap-preview.png" alt="2026 Prediction Market Tax and Rule Trap Visual Mind Map" loading="lazy" onclick="openMindMapZoom()" />
+          <div style="font-size:13px; color:var(--muted); flex:1;">
+            All 4 branches &amp; 16 operational checkpoints expanded: IRC Section 1012 cost-basis netting, CPA filing matrix, Polymarket vs Kalshi settlement divergences, and the 100% browser-local audit workflow.
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding-top:4px;">
+            <button type="button" class="btn btn-secondary" style="font-size:12.5px; padding:7px 13px;" onclick="openMindMapZoom()">Click to Zoom Preview</button>
+            <span style="font-size:12px; font-family:var(--mono); color:#93c5fd;">2200x1238 Print PNG in Paid ZIPs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- BEFORE VS AFTER -->
     <section id="why">
       <h2 class="section-title">Why Generic Crypto Tax Software Breaks on Prediction Markets</h2>
@@ -699,6 +821,7 @@
             <li>&#10003; Unlimited rows for 1 Polymarket wallet + Kalshi CSV merge</li>
             <li>&#10003; IRS Form 8949 / TurboTax-ready CSV export</li>
             <li>&#10003; Automated $1 redemption &amp; $0 expiry cost-basis matching</li>
+            <li>&#10003; <strong style="color:#6ee7b7;">+ FREE BONUS:</strong> 2026 Audit Survival Slide Deck PDF, Visual Mind Map &amp; Full Audio Briefing</li>
             <li>&#10003; 14-day full refund guarantee</li>
           </ul>
           <button class="btn btn-secondary" onclick="openCheckoutModal('2026 Single-Season Pass', '$29')">Lock $29 Early-Bird</button>
@@ -718,6 +841,7 @@
             <li>&#10003; Unlimited Polymarket wallets + Kalshi 1099-B reconciliation</li>
             <li>&#10003; Full Form 8949 + Section 1256 (60/40) CPA comparison memo</li>
             <li>&#10003; Cross-venue settlement rule diff &amp; UMA 50-50 trap scanner</li>
+            <li>&#10003; <strong style="color:#6ee7b7;">+ FREE BONUS:</strong> 2026 Audit Survival Slide Deck PDF, Visual Mind Map &amp; Full Audio Briefing</li>
             <li>&#10003; Priority email support before April 15 deadline</li>
           </ul>
           <button class="btn btn-primary" onclick="openCheckoutModal('Pro Trader + RuleGuard Pack', '$49')">Lock $49 Pro Access</button>
@@ -736,6 +860,7 @@
             <li>&#10003; Everything in Pro Trader Pack for all future tax years</li>
             <li>&#10003; Ready-to-import n8n / Discord Whale &amp; UMA Dispute Alert blueprints</li>
             <li>&#10003; Multi-client CSV support (ideal for syndicates &amp; CPAs)</li>
+            <li>&#10003; <strong style="color:#6ee7b7;">+ FREE BONUS:</strong> 2026 Audit Survival Slide Deck PDF, Visual Mind Map &amp; Full Audio Briefing</li>
             <li>&#10003; 14-day no-questions refund guarantee</li>
           </ul>
           <button class="btn btn-amber" onclick="openCheckoutModal('Lifetime Prediction Desk', '$99')">Lock $99 Lifetime</button>
@@ -755,6 +880,23 @@
         <a href="mailto:a3152557994@gmail.com">Support: a3152557994@gmail.com</a>
       </div>
     </footer>
+  </div>
+
+  <!-- MIND MAP LIGHTBOX ZOOM MODAL -->
+  <div class="modal-backdrop" id="mindMapZoomModal" onclick="closeMindMapZoom(event)">
+    <div class="zoom-modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:10px; flex-wrap:wrap;">
+        <div>
+          <strong style="font-size:15px;">2026 Prediction Market Tax &amp; Settlement Trap Mind Map (Web Preview)</strong>
+          <span style="font-size:12px; color:var(--muted); margin-left:8px;">Full 2200x1238 PNG + 14-Slide PDF Deck + 23-Min Podcast included in every $29 / $49 / $99 ZIP</span>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <a href="#pricing" class="btn btn-primary" style="padding:6px 12px; font-size:12.5px;" onclick="document.getElementById('mindMapZoomModal').classList.remove('open')">Unlock Full Survival Kit</a>
+          <button type="button" class="btn btn-secondary" style="padding:6px 12px;" onclick="document.getElementById('mindMapZoomModal').classList.remove('open')">&times; Close</button>
+        </div>
+      </div>
+      <img src="assets/predtax-2026-mindmap-preview.png" alt="Expanded 2026 Prediction Market Tax and Rule Trap Mind Map" />
+    </div>
   </div>
 
   <!-- EARLY BIRD LOCK / CHECKOUT MODAL -->
@@ -1091,6 +1233,16 @@
 
     function closeCheckoutModal() {
       document.getElementById("checkoutModal").classList.remove("open");
+    }
+
+    function openMindMapZoom() {
+      document.getElementById("mindMapZoomModal").classList.add("open");
+    }
+
+    function closeMindMapZoom(e) {
+      if (!e || e.target.id === "mindMapZoomModal") {
+        document.getElementById("mindMapZoomModal").classList.remove("open");
+      }
     }
 
     function submitEarlyBird() {

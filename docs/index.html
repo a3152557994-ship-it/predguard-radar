@@ -537,7 +537,7 @@
     &#9989; <strong>Payment Confirmed on Creem!</strong> Your unlimited offline PredTax 2026 ZIP archive is unlocked immediately in your Creem receipt tab &amp; confirmation email (need help? Email <a href="mailto:a3152557994@gmail.com" style="color:#fde68a;text-decoration:underline;">a3152557994@gmail.com</a>).
   </div>
   <div class="top-bar">
-    US 2026 Tax Season Early-Bird Batch — Lock <strong>51% OFF</strong> (or <strong>Instant Save $100</strong> on Lifetime) before timer ends: <strong id="countdown">--:--:--</strong> &nbsp;|&nbsp; Code <strong>WELCOME25</strong> active
+    DEC 31 YEAR-END TAX CUTOFF ALERT (2026 OBBBA 90% Loss Cap Active) — Lock <strong>51% OFF</strong> (or <strong>Instant Save $100</strong> on Lifetime) before timer ends: <strong id="countdown">--:--:--</strong> &nbsp;|&nbsp; Code <strong>WELCOME25</strong> active
   </div>
 
   <div class="container">
@@ -654,11 +654,11 @@
           </div>
           <div class="regime-card danger">
             <div class="regime-title">
-              <span>Gambling Income Trap (Gross Wins)</span>
-              <span class="badge badge-crit">WARNING</span>
+              <span>2026 Gambling Trap (OBBBA 90% Cap)</span>
+              <span class="badge badge-crit">2026 TRAP</span>
             </div>
             <div class="regime-tax" id="taxGambling">$0</div>
-            <div class="regime-desc">With standard deduction, gross winning tickets are taxed without deducting losing bets!</div>
+            <div class="regime-desc" id="taxGamblingDesc">2026 OBBBA caps itemized wagering loss deductions at 90% (10% ghost tax even at $0 break-even), or 0% loss offset on standard deduction!</div>
           </div>
         </div>
 
@@ -700,8 +700,13 @@
               <span>Paste Any Polymarket or Kalshi Rules Text</span>
               <span class="badge badge-high">INSTANT AUDIT</span>
             </h3>
-            <p class="hint">Catches UMA 50-50 split fallbacks, subjective wording, early-close clauses, and ET/UTC timezone mismatches before you put real capital at risk.</p>
-            <textarea id="rulesTextInput" rows="6" placeholder="Paste resolution criteria here...">This market resolves based on consensus of credible reporting by 11:59 PM ET on Dec 31, 2026. If outcome remains ambiguous, UMA oracle may resolve 50-50. Kalshi sibling contract can close early upon official press release.</textarea>
+            <p class="hint">Catches UMA 50-50 split fallbacks, subjective wording, early-close clauses, and ET/UTC/EET timezone mismatches before you put real capital at risk.</p>
+            <div class="quick-actions" style="margin-top:0; margin-bottom:10px;">
+              <button type="button" class="btn btn-secondary" style="font-size:12px; padding:6px 10px;" onclick="loadRulePreset('pgl')">Live Dec 12: PGL Major ($880K UMA Proposed)</button>
+              <button type="button" class="btn btn-secondary" style="font-size:12px; padding:6px 10px;" onclick="loadRulePreset('ceasefire')">Live Dec 31: Ceasefire (EET + 10-Day Trap)</button>
+              <button type="button" class="btn btn-secondary" style="font-size:12px; padding:6px 10px;" onclick="loadRulePreset('kalshibtc')">Live Kalshi BTC (60s BRTI + Early-Close)</button>
+            </div>
+            <textarea id="rulesTextInput" rows="6" placeholder="Paste resolution criteria here...">This market will resolve according to the winner of the PGL Major Singapore 2026. If postponed after January 12, 2027, 11:59 PM ET, canceled, or no winner declared, this market resolves to "Other." If multiple teams are declared winner, resolves alphabetically. Primary source HLTV (https://www.hltv.org/events/8302/pgl-major-singapore-2026); however, a consensus of credible reporting may also be used. [UMA Status: proposed]</textarea>
             <div class="quick-actions">
               <button class="btn btn-primary" onclick="runLocalRuleAudit()">Audit Resolution Risk (0–100)</button>
               <a class="btn btn-secondary" href="https://apify.com/radarlabs_dev/polymarket-kalshi-risk-whale-radar" target="_blank" rel="noopener">Automate via Apify API &rarr;</a>
@@ -967,6 +972,7 @@
       let totalProceeds = 0;
       let totalNetPnl = 0;
       let grossWinsOnly = 0;
+      let grossLossesOnly = 0;
       let missingBasisError = 0;
 
       for (const r of rows) {
@@ -974,6 +980,7 @@
         totalProceeds += r.proceeds;
         totalNetPnl += r.pnl;
         if (r.pnl > 0) grossWinsOnly += r.pnl;
+        if (r.pnl < 0) grossLossesOnly += Math.abs(r.pnl);
         if (r.proceeds > 0 && r.costBasis > 0) {
           // Generic crypto tools often treat $1 redemption proceeds as 0-basis income
           missingBasisError += r.costBasis * (r.venue === "Polymarket" ? 0.65 : 0.35);
@@ -982,7 +989,9 @@
 
       const taxProp = Math.max(0, totalNetPnl) * 0.24;
       const tax1256 = Math.max(0, totalNetPnl) * (0.6 * 0.15 + 0.4 * 0.24);
-      const taxGamb = Math.max(0, grossWinsOnly) * 0.24;
+      const taxGambStd = Math.max(0, grossWinsOnly) * 0.24;
+      const itemizedDeductibleLoss = Math.min(grossWinsOnly, grossLossesOnly * 0.9);
+      const taxGambItemized90 = Math.max(0, grossWinsOnly - itemizedDeductibleLoss) * 0.24;
       const taxSaved = Math.max(0, missingBasisError * 0.24);
 
       document.getElementById("kpiCount").textContent = String(rows.length);
@@ -996,7 +1005,11 @@
 
       document.getElementById("taxProperty").textContent = fmtUsd(taxProp);
       document.getElementById("tax1256").textContent = fmtUsd(tax1256);
-      document.getElementById("taxGambling").textContent = fmtUsd(taxGamb);
+      document.getElementById("taxGambling").textContent = fmtUsd(taxGambStd);
+      const gambDesc = document.getElementById("taxGamblingDesc");
+      if (gambDesc) {
+        gambDesc.textContent = `Standard deduction taxes 100% gross wins (${fmtUsd(taxGambStd)}). Even itemizing under 2026 OBBBA 90% loss cap still owes ${fmtUsd(taxGambItemized90)}!`;
+      }
 
       const tbody = document.getElementById("taxTableBody");
       tbody.innerHTML = "";
@@ -1048,7 +1061,7 @@
     }
 
     function useTopWhaleSample() {
-      document.getElementById("walletInput").value = "0xad5353afe30c2da57709e2704ef3ccdcf67eef24";
+      document.getElementById("walletInput").value = "0x58625c791e715d3a015bc25036710739b0aca2d4";
       fetchLivePolymarketWallet();
     }
 
@@ -1169,6 +1182,19 @@
       a.click();
     }
 
+    const RULE_PRESETS = {
+      pgl: 'This market will resolve according to the winner of the PGL Major Singapore 2026. If postponed after January 12, 2027, 11:59 PM ET, canceled, or no winner declared, this market resolves to "Other." If multiple teams are declared winner, resolves alphabetically. Primary source HLTV (https://www.hltv.org/events/8302/pgl-major-singapore-2026); however, a consensus of credible reporting may also be used. [UMA Status: proposed]',
+      ceasefire: 'This market will resolve to "Yes" if a ceasefire between Russia and Ukraine goes into effect by 11:59 PM Eastern European Time (EET) on December 31, 2026 and remains continuously in effect for at least 10 calendar days. Confirmed by official announcement or consensus of credible reporting. [UMA Bond: $500, No Primary Source URL]',
+      kalshibtc: 'Kalshi KXBTC: If the simple average of the sixty seconds of CF Benchmarks Bitcoin Real-Time Index (BRTI) before 11 AM EST is between 48200-48299.99 on Dec 12, 2026, resolves Yes (https://www.cfbenchmarks.com/data/indices/BRTI). Google or Coinbase spot prices do NOT count. Market can close early.'
+    };
+
+    function loadRulePreset(key) {
+      if (RULE_PRESETS[key]) {
+        document.getElementById("rulesTextInput").value = RULE_PRESETS[key];
+        runLocalRuleAudit();
+      }
+    }
+
     function runLocalRuleAudit() {
       const txt = document.getElementById("rulesTextInput").value || "";
       let score = 0;
@@ -1177,17 +1203,25 @@
         score += 26;
         flags.push("[HIGH +26] Subjective settlement wording ('consensus of credible reporting' / 'sole discretion') invites UMA oracle disputes.");
       }
-      if (/\b(50-50|50\/50|50%|ambiguous|unknown|split)\b/i.test(txt)) {
+      if (/\b(uma status:\s*proposed|disputed)\b/i.test(txt)) {
         score += 22;
-        flags.push("[HIGH +22] 50-50 / Unknown fallback clause detected — winning YES/NO positions can get forced to $0.50.");
+        flags.push("[CRIT +22] Active UMA Optimistic Oracle proposal/dispute window detected — capital lockup or whale vote reversal risk.");
       }
-      if (/\b(early|close early|resolve early|prior to)\b/i.test(txt)) {
+      if (/\b(50-50|50\/50|50%|ambiguous|unknown|split|resolves? to "other\.?")\b/i.test(txt)) {
+        score += 20;
+        flags.push("[HIGH +20] 50-50 split or 'Other' fallback bucket detected — directional positions can get diluted or forced to $0.50.");
+      }
+      if (/\b(early|close early|resolve early|prior to|continuously in effect for at least \d+ calendar days)\b/i.test(txt)) {
         score += 18;
-        flags.push("[MED +18] Early-close clause present — breaks cross-venue Polymarket/Kalshi hedges.");
+        flags.push("[MED +18] Early-close or multi-day post-cutoff survival clause — breaks cross-venue Polymarket/Kalshi hedges.");
       }
-      if (/\b(11:59|23:59|et\b|est\b|edt\b|utc\b|midnight)\b/i.test(txt)) {
-        score += 12;
-        flags.push("[MED +12] Midnight ET vs UTC timezone cutoff trap (4–5 hour hedge gap risk).");
+      if (/\b(11:59|23:59|et\b|est\b|edt\b|utc\b|eet\b|eastern european time|midnight)\b/i.test(txt)) {
+        score += 14;
+        flags.push("[MED +14] Timezone cutoff trap (EET / ET / UTC mismatch creates 4 to 7 hour unhedged settlement gap).");
+      }
+      if (/\b(simple average of the sixty seconds|brti)\b/i.test(txt)) {
+        score += 14;
+        flags.push("[MED +14] 60-second index TWAP settlement (BRTI) diverges from Coinbase/Binance spot wick prices.");
       }
       if (!/https?:\/\//i.test(txt)) {
         score += 12;
